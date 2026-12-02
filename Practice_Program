@@ -1,0 +1,198 @@
+1. Write a program that reads one value of each type from the user in the following order
+
+i=int(input())
+f=float(input())
+c=input()  
+li=int(input())
+d=float(input())
+print(i,f,c,li,d,sep="\n")
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+2.Write a program that reads a floating-point number and prints successively rounded values, reducing the number of decimal places by one each step.
+
+import struct
+f = float(input())
+f=struct.unpack('f',struct.pack('f',f))[0]
+print(f"{f:.5f}")
+print(f"{f:.4f}")
+print(f"{f:.3f}")
+print(f"{f:.2f}")
+print(f"{f:.1f}")
+print(f"{f:.0f}")
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+3.Given two integers A and B, print their sum, difference,product, quotient and remainder each on a new line
+
+A, B = map(int, input().split())
+print(A + B)
+print(A - B)
+print(A * B)
+if A<0 or B<0 :
+  a=abs(A)//abs(B)
+  b=abs(A)%abs(B)
+  print(a*-1)
+  print(b*-1)
+else :
+  print(A//B)
+  print(A % B)
+ 
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+4.Write the program to execute conversion of other datatype
+
+n=int(input())
+print(chr(n))
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+5.You are given an integer counter. Perform the following operations in order
+
+counter = int(input())
+counter = counter + 5
+counter = counter * 2
+counter = counter - 3
+print(counter)
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+6.Write a program that reads an integer and prints whether the number is Odd or Even using Ternary operator
+
+n = int(input())
+print("Odd" if n % 2 != 0 else "Even")
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+7.Write a program that reads an integer and print greatest among tree number using Ternary operator
+
+a = int(input())
+b = int(input())
+c = int(input())
+greatest = a
+if b > greatest:
+    greatest = b
+if c > greatest:
+    greatest = c
+print(greatest)
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+8.Write a program that reads a single character representing a digit ('0' to '9') and prints its integer value
+
+n=input()
+print(int(n))
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+9.Write a program that asks the user to enter their name (a single word)
+
+n=input()
+print(f"Hi {n}, welcome to the programming class!")
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.John wants to learn how to calculate the total and average marks of a student in programming.
+Write a program that reads the student's name and marks in five subjects. Then calculate and print
+
+name = input().strip()
+m1 = int(input())
+m2 = int(input())
+m3 = int(input())
+m4 = int(input())
+m5 = int(input())
+total = m1 + m2 + m3 + m4 + m5
+average = total / 5
+print(f"Student Name: {name}")
+print(f"Total Marks: {total}")
+print(f"Average Marks: {average:.2f}")
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+11.Veena wants to learn how to calculate the area of different shapes (Square, Rectangle, Circle, Triangle) and implement it in programming.
+Write a program to calculate the area of each shape based on the given inputs
+
+a = int(input())
+l = int(input())
+b = int(input())
+r = int(input())
+B = int(input())
+h = int(input())
+square = a * a
+rectangle = l * b
+circle = 3.14 * r * r
+triangle = 0.5 * B * h
+print("Area of Square=", square, sep="")
+print("Area of Rectangle=", rectangle, sep="")
+print(f"Area of Circle={circle:.2f}")
+print("Area of Triangle=", int(triangle) if triangle.is_integer() else triangle, sep="")
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+12.Veena wants to learn how to calculate the perimeter of different shapes — Square, Rectangle, Circle, and Triangle — to implement them in programming.
+Write a program that reads the required dimensions and calculates the perimeter of each shape using the given formula
+
+a=int(input())
+l=int(input())
+w=int(input())
+r=int(input())
+s1=int(input())
+s2=int(input())
+b1=int(input())
+π=3.14
+square=4*a
+rectangle=2*(l+w)
+circle=2*3.14*r
+triangle=s1+b1+s2
+print(square)
+print(rectangle)
+print(f"{circle:.2f}")
+print(triangle)
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+13.Priya is writing a program that needs to take two kinds of input from the user — first an integer, and then a sentence on the next line.
+
+n=int(input())
+d=input()
+print(n)
+print(d)
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+14.Shopping Bill Calculator
+A customer buys two products. Get their prices as input and print the total bill, the higher price, and the lower price
+
+p1=int(input())
+p2=int(input())
+total=p1+p2
+print("the total price is:",total)
+print("the greater value is:",max(p1,p2))
+print("the lowest value is:",min(p1,p2))
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+15.Student Mark Percentage
+Get the marks obtained and total marks from the user. Calculate the percentage and print it with exactly two decimal places
+
+s1=float(input())
+s2=float(input())
+s3=float(input())
+s4=float(input())
+s5=float(input())
+full_mark=500
+total=s1+s2+s3+s4+s5
+print("the total mark is :",total)
+percentage=(total/full_mark)*100
+print(f"{percentage:.2f}")
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+16.Room Flooring Calculator
+Get the length and width of a room as decimal values. Calculate the area and perimeter, displaying both with two decimal places.
+
+l=float(input())
+w=float(input())
+area=l*w
+perimeter=2*(l+w)
+print(f"{area:.2f}")
+print(f"{perimeter:.2f}")
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+17. Delivery Distance Calculator
+A delivery app records a distance as a decimal number. Get the distance and display the whole-number distance by removing the decimal part without rounding
+
+distance=float(input())
+print(f"{distance:.0f}")
+
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------
+18.Packaging Calculator
+A warehouse needs to pack items into boxes that hold a fixed number of items. Get the total number of items and the capacity of one box. Find the minimum number of boxes required
+items = int(input())
+capacity = int(input())
+boxes = (items + capacity - 1) // capacity
+print(boxes)
