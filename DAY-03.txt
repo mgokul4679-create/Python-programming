@@ -1,0 +1,177 @@
+                                                            DAY-03
+                          ------------------------------------------------------------------
+1.Count the Number of Digits:
+Write a Python program to count the total number of digits in a given integer without converting the number into a string. The program should handle both positive and negative integers.
+
+num=abs(int(input()))
+count=0
+if num==0:
+  print('1')
+else:
+  while num>0:
+    num=num//10
+    count+=1
+  print(count)
+--------------------------------------------------------------------------
+2.Sum of Even and Odd Digits:
+Given an integer N, write a Python program to calculate the sum of all even digits and the sum of all odd digits separately. Print both sums.
+
+n=abs(int(input()))
+oddsum=0
+evensum=0
+while n>0:
+  digit=n%10
+  if digit%2==0:
+    evensum+=digit
+  else:
+    oddsum+=digit
+  n=n//10
+print(f"Sum of even digits={evensum}")
+print(f"Sum of odd digits={oddsum}")
+---------------------------------------------------------------------------------
+3.Find the Smallest Digit:
+Given an integer N, write a Python program to find the smallest digit present in the given number.
+
+n=abs(int(input()))
+minv=10
+while n>0:
+  digit=n%10
+  if digit<minv:
+    minv=digit
+  n=n//10
+print(minv)
+--------------------------------------------------------------------
+4.Find the Second Largest Digit:
+Given an integer N, write a Python program to find the second-largest distinct digit in the given number. If the number contains fewer than two distinct digits, print -1.
+
+n = abs(int(input()))
+maxv = -1
+sec = -1
+if n==0:
+  print('-1')
+else:
+  while n > 0:
+      digit = n % 10
+      if digit > maxv:
+          sec = maxv
+          maxv = digit
+      elif digit != maxv and digit > sec:
+          sec = digit
+      n = n // 10
+  print(sec)
+------------------------------------------------------------------------
+5.Reverse Number:
+Given an integer N, write a Python program to reverse its digits using a loop. The program should handle both positive and negative integers.
+
+n=int(input())
+sign=1
+if n<0:
+  sign=-1
+n=abs(n)
+rev=0
+while n>0:
+  d=n%10
+  rev=rev*10+d
+  n=n//10
+print(rev*sign)
+---------------------------------------------------------------
+6.Palindrome Integer:
+Given an integer n, determine whether its decimal representation reads the same from left to right and right to left. Negative integers are not considered palindromes. The integer 0 is a palindrome
+Print YES if n is a palindrome, or NO otherwise.
+
+n=int(input())
+temp=n
+rev=0
+while n>0:
+  digit=n%10
+  rev=rev*10+digit
+  n=n//10
+if temp==rev:
+    print("YES")
+else:
+    print("NO") 
+-----------------------------------------------------------
+7.Armstrong Number:
+Given a non-negative integer, determine whether it is an Armstrong number. An Armstrong number is equal to the sum of its digits, each raised to the power of the number of digits.
+Print Armstrong Number if it is an Armstrong number; otherwise, print Not Armstrong Number.
+
+num = int(input())
+temp = num
+size = len(str(num))
+argnum=0
+while temp > 0:
+  digit = temp % 10
+  argnum=argnum + digit ** size
+  temp = temp // 10
+if num == argnum:
+  print("Armstrong Number")
+else:
+  print("Not Armstrong Number")
+---------------------------------------------------------------
+8.Factor Count:
+Given a positive integer N, find how many positive factors (divisors) it has. A factor is a positive integer that divides N exactly, with no remainder. Count N itself and 1 as factors.
+
+n = int(input())
+count = 0
+for i in range(1, n + 1):
+    if n % i == 0:
+        count += 1
+print(count)
+-----------------------------------------------------
+9.Prime Check:
+Given an integer n, determine whether it is a prime number. A prime number is an integer greater than 1 that has exactly two positive divisors: 1 and itself. Check divisibility using a loop.
+Print Prime Number if n is prime; otherwise, print Not Prime Number.
+
+n=int(input())
+count=0
+for i in range(1,n + 1):
+    if n % i == 0:
+        count+=1
+if count==2:
+    print("Prime Number")
+else:
+    print("Not Prime Number")
+-------------------------------------------------------------
+10.Find the GCD:
+Given two positive integers, find and print their Greatest Common Divisor (GCD). The GCD is the largest positive integer that divides both numbers without leaving a remainder
+Use a loop to calculate the GCD. One approach is the Euclidean algorithm: repeatedly replace the larger number with the remainder when the larger number is divided by the smaller number. When the remainder becomes zero, the other number is the GCD.
+
+a, b = map(int, input().split())
+gcd=0
+for i in range(1,min(a,b)+1):
+  if a%i==0 and b%i==0:
+    gcd=i
+print(gcd)
+--------------------------------------------------------------------
+11.Digit Factorials:
+Given a non-negative integer, calculate the sum of the factorials of its digits. The factorial of a digit d is the product of all positive integers from 1 to d; by definition, 0! = 1.
+For example, for 145, the sum is 1! + 4! + 5! = 1 + 24 + 120 = 145.
+
+n=int(input())
+if n==0:
+  print(1)
+else:
+  sumn=0
+  while n>0:
+    digit=n%10
+    fact=1
+    for i in range(1,digit+1):
+      fact=fact*i
+    sumn=sumn+fact
+    n=n//10
+  print(sumn)
+---------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
